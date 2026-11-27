@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JB Snail: Enemy Combat Design – Gameplay Design | Francis Santos</title>
+  <meta name="description" content="Combat design for a candy-forest mini boss from Sweet Showdown (working title): three attacks, three detection areas and a state machine you can play with.">
+  <link rel="shortcut icon" href="../images/2.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CssStuff/jb-snail.css" />
+  <script>document.documentElement.className += ' js';</script>
+</head>
+
+<body class="jb-page">
+
+  <a href="../Portefolio_SubSection/Port_SubSections_GD.html" class="jb-back">⟵ Back</a>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero" id="top">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">Gameplay Design · Combat · 2023</p>
+        <img class="logo" src="../images/Portefolio/PGD_Section/jbsnail/sweet-showdown-logo.webp" alt="Sweet Showdown" width="676" height="159">
+        <h1>JB Snail<span>Enemy Combat Design</span></h1>
+        <p class="hero-sub">
+          A candy-forest mini boss with a wrecking ball for a shell. Three attacks, three
+          detection areas and one state machine, designed on paper first and
+          rebuilt below so you can stand in front of him.
+        </p>
+        <dl class="meta">
+          <div><dt>Game</dt><dd>Sweet Showdown <em>(working title)</em></dd></div>
+          <div><dt>Role</dt><dd>Combat design</dd></div>
+          <div><dt>Enemy</dt><dd>Mini boss</dd></div>
+          <div><dt>Year</dt><dd>2023</dd></div>
+        </dl>
+        <p class="cta-row">
+          <a class="btn" href="#try">Play the state machine ↓</a>
+          <a class="btn ghost" href="https://docs.google.com/presentation/d/16Pv_jDbMJMFYsFwu94R916D5NoDYTfTcoLN-9mIvQ4M/edit?slide=id.p#slide=id.p" target="_blank" rel="noopener noreferrer">Original slides ↗</a>
+          <a class="btn ghost" href="../Documents/SW_JB_Snail_Enemy_Combat_Design.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+        </p>
+      </div>
+      <figure class="hero-art">
+        <img src="../images/Portefolio/PGD_Section/jbsnail/jb-snail.webp" alt="JB Snail: a tall cream-yellow snail carrying a speckled white jawbreaker as his shell" width="900" height="900">
+      </figure>
+    </div>
+  </header>
+
+  <nav class="jb-nav" aria-label="On this page">
+    <a href="#enemy">01 Enemy</a>
+    <a href="#attacks">02 Attacks</a>
+    <a href="#areas">03 Areas</a>
+    <a href="#machine">04 State machine</a>
+    <a href="#try">05 Try it</a>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ===================== 01 ENEMY ===================== -->
+    <section class="sec" id="enemy">
+      <div class="sh"><span class="no">01</span><h2>The enemy</h2></div>
+      <div class="split">
+        <div>
+          <p class="lede">
+            JB Snail is slimer and taller than most snails. He lives in the Candy Forest and is
+            strong, agile and nimble: his candy shell is his weapon, swung and dropped like a wrecking ball.
+          </p>
+          <dl class="spec">
+            <div><dt>Name</dt><dd>Jawbreaker (JB) Snail</dd></div>
+            <div><dt>Enemy type</dt><dd>Candy</dd></div>
+            <div><dt>Combat type</dt><dd>Close &amp; mid range</dd></div>
+            <div><dt>Weapon</dt><dd>Jawbreaker</dd></div>
+            <div><dt>Role</dt><dd>Mini boss</dd></div>
+            <div><dt>Scale</dt><dd>3.2 m tall <small>(player 1.70 m)</small></dd></div>
+          </dl>
+          <p class="note">
+            What the document shows: every attack starts with a visible tell (crouch, head down, shell pulled in),
+            and between attacks he keeps walking and turning to face the player rather than standing still.
+          </p>
+        </div>
+        <div class="figs">
+          <figure class="fig">
+            <img src="../images/Portefolio/PGD_Section/jbsnail/jb-scale.webp" alt="JB Snail beside a 1.70 m player silhouette; JB reaches 3.2 m" loading="lazy" width="900" height="900">
+            <figcaption>Character scale: 1.70 m player, 3.2 m snail.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="../images/Portefolio/PGD_Section/jbsnail/jawbreaker.webp" alt="The Jawbreaker: a white candy sphere splattered with colour" loading="lazy" width="700" height="700">
+            <figcaption>The weapon: the Jawbreaker.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 ATTACKS ===================== -->
+    <section class="sec" id="attacks">
+      <div class="sh"><span class="no">02</span><h2>Three attacks</h2></div>
+      <p class="lede">
+        Each attack is written as a short sequence: what the player sees coming, what hits, and what
+        the snail does afterwards. Pick one.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Attacks">
+        <button role="tab" id="t-whip" aria-controls="p-whip" aria-selected="true">Whiplash</button>
+        <button role="tab" id="t-swipe" aria-controls="p-swipe" aria-selected="false" tabindex="-1">Swipe</button>
+        <button role="tab" id="t-smash" aria-controls="p-smash" aria-selected="false" tabindex="-1">Smash</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-whip" aria-labelledby="t-whip">
+        <figure class="atk-img"><img src="../images/Portefolio/PGD_Section/jbsnail/whiplash.gif" data-still="../images/Portefolio/PGD_Section/jbsnail/whiplash-still.webp" alt="JB Snail smacking his head on the ground with the jawbreaker raised" loading="lazy" width="500" height="344"></figure>
+        <div class="atk-body">
+          <p class="tags"><b>Used when</b> player is in Area C <span class="chip">30% chance</span> <span class="chip">Wait 6–9 s after</span></p>
+          <ol class="phases">
+            <li><span>Tell</span> Smacks his head on the ground, focusing on the player.</li>
+            <li><span>Wind-up</span> With his head down he curls his body into the Jawbreaker.</li>
+            <li><span>Hit</span> Smashes the Jawbreaker violently against the ground. On hit, the player is knocked away. The rumble disperses in an area: damage, and knocked away.</li>
+            <li><span>Recovery</span> Recalls his head slowly back into the Jawbreaker, rolls 5 m away from the player and climbs out. This is a defensive attack: on hit it knocks the player down, and it lets the snail reposition for the next attack.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-swipe" aria-labelledby="t-swipe" hidden>
+        <figure class="atk-img"><img src="../images/Portefolio/PGD_Section/jbsnail/swipe.gif" data-still="../images/Portefolio/PGD_Section/jbsnail/swipe-still.webp" alt="JB Snail crouched low with the jawbreaker above him" loading="lazy" width="500" height="344"></figure>
+        <div class="atk-body">
+          <p class="tags"><b>Used when</b> player is in Area C <span class="chip">70% chance</span> <span class="chip">Wait 5–7 s after</span></p>
+          <ol class="phases">
+            <li><span>Tell</span> Crouches and grabs the ground, the rest of his body tucked into the Jawbreaker.</li>
+            <li><span>Hit</span> Swings the Jawbreaker around in a circle, reaching 3 m. On hit, the player is knocked away and down.</li>
+          </ol>
+          <p class="note">The most likely attack from close range (70%), and the shortest sequence in the document.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-smash" aria-labelledby="t-smash" hidden>
+        <figure class="atk-img"><img src="../images/Portefolio/PGD_Section/jbsnail/smash.gif" data-still="../images/Portefolio/PGD_Section/jbsnail/smash-still.webp" alt="JB Snail crouched, retracted behind the jawbreaker, about to leap" loading="lazy" width="500" height="344"></figure>
+        <div class="atk-body">
+          <p class="tags"><b>Used when</b> player is in Area B <span class="chip">mid range</span> <span class="chip">Wait 6–8 s after</span></p>
+          <ol class="phases">
+            <li><span>Tell</span> Crouches and retracts his body into the Jawbreaker.</li>
+            <li><span>Lunge</span> Launches himself into the air, in the direction of the player.</li>
+            <li><span>Hit</span> Slams into the floor with the area of the Jawbreaker. On hit, the player is knocked down and takes massive damage.</li>
+            <li><span>Shockwave</span> Rocks and ground burst around the impact, damaging the area around it. On hit, the player is knocked upward and away.</li>
+          </ol>
+          <p class="note">The only attack he starts from Area B, and the one the document says deals massive damage.</p>
+        </div>
+      </div>
+      <p class="fine">Attack text is from the original design document, lightly edited for spelling. Chances and wait times come from the state machine in section 04.</p>
+    </section>
+
+    <!-- ===================== 03 AREAS ===================== -->
+    <section class="sec" id="areas">
+      <div class="sh"><span class="no">03</span><h2>Detection areas</h2></div>
+      <div class="split rev">
+        <figure class="fig">
+          <img src="../images/Portefolio/PGD_Section/jbsnail/detection-areas-original.webp" alt="Top-down diagram: three nested areas A, B and C around the enemy, each with a blind wedge behind him" loading="lazy" width="577" height="586">
+          <figcaption>The original diagram. The enemy is the red dot; the marker on the right is 30 m.</figcaption>
+        </figure>
+        <div>
+          <p class="lede">
+            JB has three areas, <b>A</b>, <b>B</b> and <b>C</b>, around him. They follow his movements and
+            rotations, and he detects when the player enters or exits each one.
+          </p>
+          <ul class="rules">
+            <li><b>A</b> the outer area. Entering it starts the fight.</li>
+            <li><b>B</b> mid range. A player here makes him answer with Smash.</li>
+            <li><b>C</b> close range. He stops to size you up, then picks Whiplash or Swipe.</li>
+            <li><b>The gap</b> every area has a wedge missing behind him. The document does not say why; in the simulation below it works as a blind spot.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 STATE MACHINE ===================== -->
+    <section class="sec" id="machine">
+      <div class="sh"><span class="no">04</span><h2>The state machine</h2></div>
+      <p class="lede">
+        The whole fight runs on a handful of states. Outside a fight he patrols. Inside one he walks
+        toward you, and where you stand decides what he does.
+      </p>
+      <figure class="fig wide">
+        <a href="../images/Portefolio/PGD_Section/jbsnail/state-machine-original.webp" target="_blank" rel="noopener noreferrer">
+          <img src="../images/Portefolio/PGD_Section/jbsnail/state-machine-original.webp" alt="State machine diagram: Not in fight (patrolling), In fight with Walk towards player and Idle alert, attacks Whiplash 30%, Swipe 70% and Smash, with Flinch and Death reachable from any state" loading="lazy" width="2048" height="1182">
+        </a>
+        <figcaption>The original diagram. Click to open it full size.</figcaption>
+      </figure>
+      <div class="three">
+        <div class="card"><h3>Starting and ending a fight</h3><p>Player enters Area A: patrol turns into <b>In fight</b>. Player stays out of Area A for 8 seconds: he gives up and goes back to patrolling.</p></div>
+        <div class="card"><h3>Choosing the attack</h3><p>Player in Area B: <b>Smash</b>. Player enters Area C: <b>Idle alert</b>, then <b>Whiplash 30%</b> or <b>Swipe 70%</b>. Leaving C sends him back to walking.</p></div>
+        <div class="card"><h3>Pacing and interrupts</h3><p>After every attack a random wait timer runs (Whiplash 6–9 s, Swipe 5–7 s, Smash 6–8 s). From any state, losing 23% HP makes him <b>Flinch</b>, and no HP left means <b>Death</b>. In a fight he always turns to face you, except while attacking.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 TRY IT ===================== -->
+    <section class="sec" id="try">
+      <div class="sh"><span class="no">05</span><h2>Stand in front of him</h2><span class="chip">Simulation</span></div>
+      <p class="lede">
+        A top-down rebuild of the diagram above. <b>Drag the blue dot</b> (or focus it and use the arrow keys)
+        and watch which state he is in and why.
+      </p>
+
+      <noscript><p class="note">This simulation needs JavaScript. The diagrams above show the same rules.</p></noscript>
+
+      <div class="sim" id="sim">
+        <div class="arena-box">
+          <svg id="arena" viewBox="0 0 600 600" role="img" aria-label="Top-down arena with JB Snail in the centre and a draggable player dot">
+            <rect class="floor" x="0" y="0" width="600" height="600" rx="10"/>
+            <g id="zones"></g>
+            <g id="fx"></g>
+            <g id="snail"></g>
+            <g id="player" tabindex="0" role="slider" aria-label="Player position. Use the arrow keys to move." aria-valuetext="">
+              <circle class="p-hit" r="22"/>
+              <circle class="p-dot" r="10"/>
+            </g>
+          </svg>
+          <p class="legend">
+            <span><i class="lg a"></i>Area A</span><span><i class="lg b"></i>Area B</span><span><i class="lg c"></i>Area C</span>
+            <span class="muted">Shapes traced from the diagram; not to scale.</span>
+          </p>
+        </div>
+
+        <div class="side">
+          <div class="readout" aria-live="off">
+            <div class="ro"><span>State</span><b id="rState">NOT IN FIGHT</b></div>
+            <div class="ro"><span>Player is in</span><b id="rZone">outside</b></div>
+            <div class="ro"><span>Timer</span><b id="rTimer">–</b></div>
+            <div class="hp"><span>HP</span><div class="bar"><i id="hpBar"></i></div><b id="hpNum">100%</b></div>
+          </div>
+          <div class="states" id="stateChips" aria-hidden="true"></div>
+          <div class="ctl">
+            <button type="button" id="bHit">Hit him: −23% HP</button>
+            <button type="button" id="bReset" class="ghost">Reset</button>
+            <label class="speed">Speed
+              <select id="bSpeed" aria-label="Simulation speed">
+                <option value="1">×1</option><option value="2" selected>×2</option><option value="4">×4</option>
+              </select>
+            </label>
+          </div>
+          <div class="log-h">What just happened</div>
+          <ol class="log" id="log"></ol>
+          <p class="sr" id="live" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="fine">
+        Probabilities (30% / 70%), the 23% flinch threshold, the 8 s give-up timer and the three wait
+        ranges are from the design. Walk speed, turn speed, animation lengths, the extra radii for Whiplash
+        and Smash, and the exact size of each area are placeholders I chose so the simulation plays; only
+        Swipe's 3 m reach is from the document. I read the "random waiting timer" as the time from the
+        start of an attack until he is allowed to act again.
+      </p>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="sec cta">
+      <h2>Back to the game</h2>
+      <p>Sweet Showdown is a game I planned out in 2023, and the name is still a work in progress. JB Snail is the combat design test I made for it.</p>
+      <p class="cta-row">
+        <a class="btn" href="https://docs.google.com/presentation/d/16Pv_jDbMJMFYsFwu94R916D5NoDYTfTcoLN-9mIvQ4M/edit?slide=id.p#slide=id.p" target="_blank" rel="noopener noreferrer">Open the original slides ↗</a>
+        <a class="btn ghost" href="../Portefolio_SubSection/Port_SubSections_GD.html">More gameplay design</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="jb-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Francisco Santos | All Rights Reserved</p>
+      <div id="social-links">
+        <a href="https://www.linkedin.com/in/francisasantos/" target="_blank" rel="noopener" title="LinkedIn"><img src="../images/socialmedia_linkedin_logo.png" alt="LinkedIn"></a>
+        <a href="https://www.indiedb.com/members/unifasdraws" target="_blank" rel="noopener" title="IndieDB"><img src="../images/socialmedia_indiedb_logo.png" alt="IndieDB"></a>
+        <a href="https://unifasdev.itch.io/" target="_blank" rel="noopener" title="Itch.io"><img src="../images/socialmedia_itchio_logo.png" alt="Itch.io"></a>
+        <a href="https://www.instagram.com/unifasdev/" target="_blank" rel="noopener" title="Instagram"><img src="../images/socialmedia_instagram_logo.png" alt="Instagram"></a>
+        <a href="https://www.artstation.com/francissantos_dev" target="_blank" rel="noopener" title="ArtStation"><img src="../images/socialmedia_artstation_logo.png" alt="ArtStation"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/jb-snail.js" defer></script>
+</body>
+</html>

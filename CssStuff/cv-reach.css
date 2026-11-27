@@ -1,0 +1,32 @@
+/* Community / followers section for resumecv.html. Uses the tokens from home.css. */
+.cv-reach .work-top { margin-bottom: 28px; }
+.reach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.reach-card {
+  display: flex; flex-direction: column; gap: 14px; padding: 26px; min-width: 0;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card);
+}
+.reach-card[hidden] { display: none; }
+.rc-top { display: flex; align-items: center; gap: 14px; }
+.rc-ico {
+  width: 46px; height: 46px; display: grid; place-items: center; flex: none;
+  border: 1px solid var(--line-green); border-radius: 8px; color: var(--green); background: rgba(0, 255, 136, .05);
+}
+.rc-ico svg { width: 26px; height: 26px; }
+.rc-top h3 { margin: 0; font-size: 1.1rem; }
+.rc-handle { font-family: var(--mono); font-size: .8rem; color: var(--muted); text-decoration: none; }
+.rc-handle:hover { color: var(--green); }
+.rc-num { display: flex; align-items: baseline; gap: 12px; margin: 6px 0 0; flex-wrap: wrap; }
+.rc-n { font-family: "Anton", "Inter", sans-serif; font-weight: 400; font-size: clamp(2.8rem, 6vw, 4rem); line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.rc-num span { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rc-note { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.rc-note:empty { display: none; }
+.rc-follow { margin-top: auto; align-self: flex-start; }
+.rc-live {
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--green); border: 1px solid var(--line-green); border-radius: 3px; padding: 2px 6px; align-self: center;
+}
+.reach-total { border-color: var(--line-green); background: linear-gradient(160deg, rgba(0, 255, 136, .07), transparent 70%), var(--bg-card); justify-content: center; }
+.rc-total-l { margin: 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--green); }
+.reach-total .rc-n { color: var(--green); }
+@media (max-width: 900px) { .reach-grid { grid-template-columns: 1fr 1fr; } .reach-total { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .reach-grid { grid-template-columns: 1fr; } }
